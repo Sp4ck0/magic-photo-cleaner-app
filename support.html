@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — Magic Photo Cleaner</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #007aff;
+      --green: #34c759;
+      --orange: #ff9500;
+      --gray-bg: #f5f5f7;
+      --gray-text: #6e6e73;
+      --dark: #1d1d1f;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--gray-bg);
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding: 0 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      font-size: 1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #007aff, #5856d6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--gray-text);
+      text-decoration: none;
+      margin-left: 24px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    /* ── HEADER ── */
+    .page-header {
+      background: linear-gradient(160deg, #f0f4ff 0%, #faf0ff 100%);
+      padding: 60px 24px 50px;
+      text-align: center;
+      border-bottom: 1px solid #e5e5ea;
+    }
+    .page-header .icon { font-size: 3rem; margin-bottom: 14px; display: block; }
+    .page-header h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .page-header p  { font-size: 1rem; color: var(--gray-text); margin-top: 8px; }
+
+    /* ── LAYOUT ── */
+    main { max-width: 780px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px 36px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ── STEPS ── */
+    .steps { display: flex; flex-direction: column; gap: 20px; }
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), #5856d6);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-content h3 { font-size: 0.97rem; font-weight: 700; margin-bottom: 4px; }
+    .step-content p  { font-size: 0.88rem; color: #3a3a3c; line-height: 1.55; }
+
+    /* ── FAQ ── */
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item {
+      border-bottom: 1px solid #f0f0f5;
+      padding: 18px 0;
+    }
+    .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .faq-item:first-child { padding-top: 0; }
+    .faq-q {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      user-select: none;
+      list-style: none;
+    }
+    .faq-q::-webkit-details-marker { display: none; }
+    .faq-toggle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gray-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+      color: var(--blue);
+      margin-top: 1px;
+      transition: background .2s;
+    }
+    details[open] .faq-toggle {
+      background: var(--blue);
+      color: #fff;
+    }
+    details[open] .faq-toggle::after { content: "−"; }
+    .faq-toggle::after { content: "+"; }
+    .faq-a {
+      font-size: 0.9rem;
+      color: #3a3a3c;
+      line-height: 1.65;
+      padding-top: 12px;
+    }
+    .faq-a strong { color: var(--dark); }
+    .faq-a a { color: var(--blue); text-decoration: none; }
+    .faq-a a:hover { text-decoration: underline; }
+
+    /* ── WARNING BOX ── */
+    .warning-box {
+      background: #fff8e1;
+      border-left: 4px solid var(--orange);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: #4a3000;
+      line-height: 1.55;
+      margin-top: 10px;
+    }
+    .warning-box strong { color: #4a3000; }
+
+    /* ── CONTACT ── */
+    .contact-card {
+      background: linear-gradient(135deg, #1c3a5e 0%, #0a1628 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 36px;
+      text-align: center;
+    }
+    .contact-card .icon { font-size: 2.5rem; margin-bottom: 14px; display: block; }
+    .contact-card h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+    .contact-card p  { font-size: 0.9rem; opacity: 0.8; margin-bottom: 20px; line-height: 1.6; }
+    .btn-email {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 13px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .btn-email:hover { opacity: 0.85; transform: scale(0.98); }
+    .response-time {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #fff;
+      border-top: 1px solid #d2d2d7;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--gray-text);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--blue); }
+    .footer-copy { font-size: 0.78rem; color: #aeaeb2; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://sp4ck0.github.io/magic-photo-cleaner-app/index.html" class="nav-brand">Magic Photo Cleaner</a>
+  <div class="nav-links">
+    <a href="https://sp4ck0.github.io/magic-photo-cleaner-app/index.html#features">Features</a>
+    <a href="https://sp4ck0.github.io/magic-photo-cleaner-app/index.html#pricing">Pricing</a>
+    <a href="https://sp4ck0.github.io/magic-photo-cleaner-app/support.html" style="color:#007aff; font-weight:600;">Support</a>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div class="page-header">
+  <span class="icon">🛟</span>
+  <h1>Support Center</h1>
+  <p>Everything you need to get the most out of Magic Photo Cleaner</p>
+</div>
+
+<main>
+
+  <!-- GETTING STARTED -->
+  <div class="card">
+    <h2 class="section-title">🚀 Getting Started</h2>
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Grant Photo Library Access</h3>
+          <p>On first launch, the app will ask for permission to access your Photo Library. Tap <strong>Allow Full Access</strong> to let the app scan your entire library. Without this, the app cannot detect duplicates or similar photos.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Start a Scan</h3>
+          <p>Tap <strong>Scan Now</strong> from the home screen. The app will analyze your full photo and video library on-device. Scan time depends on library size — most libraries complete in under a minute.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Review Results</h3>
+          <p>Browse results grouped by category: Duplicates, Similar Shots, Blurry Photos, and Low Quality. Tap any group to review photos side-by-side before deciding what to delete.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Delete &amp; Reclaim Space</h3>
+          <p>Select the photos you want to remove and tap <strong>Delete</strong>. You can delete one at a time or entire groups at once. Always review carefully — deletions move photos to the Recently Deleted album in the Photos app, where they remain for 30 days before being permanently removed.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="card">
+    <h2 class="section-title">❓ Frequently Asked Questions</h2>
+    <div class="faq-list">
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Does Magic Photo Cleaner upload my photos to a server?
+          <span class="faq-toggle"></span>
+        </summary>
+        <p class="faq-a">
+          <strong>Never.</strong> All scanning and analysis happens entirely on your device using Apple's built-in frameworks. Your photos, videos, and metadata never leave your iPhone or iPad. We have no servers that receive your media, and we collect zero personal data. You can even use the app in Airplane Mode.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          If I delete a photo in the app, will it also be deleted from iCloud?
+          <span class="faq-toggle"></span>
+        </summary>
+        <p class="faq-a">
+          It depends on your iCloud settings. If your device has <strong>iCloud Photos</strong> enabled (Settings → Photos → iCloud Photos), then yes — deletions will sync to iCloud and across all your Apple devices connected to the same iCloud account.
+        </p>
+        <div class="warning-box">
+          <strong>⚠️ Important:</strong> Before using bulk-delete features, we strongly recommend creating a full device backup or confirming you have a separate backup of any photos you'd like to keep. Deleted photos will go to <strong>Recently Deleted</strong> in the Photos app, where they remain available for 30 days before being permanently erased.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          How does duplicate detection work?
+          <span class="faq-toggle"></span>
+        </summary>
+        <p class="faq-a">
+          The app uses on-device hashing and Apple's Vision framework to compare photos. <strong>Exact duplicates</strong> are identified by comparing file content — if two photos are byte-for-byte identical, they're flagged. <strong>Similar shots</strong> use visual similarity scoring to find photos taken in the same moment, same burst, or with nearly identical composition, even if they're not exactly the same file.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Can I recover a photo after I delete it?
+          <span class="faq-toggle"></span>
+        </summary>
+        <p class="faq-a">
+          Yes — for up to 30 days. When you delete a photo through Magic Photo Cleaner (or any app), iOS moves it to the <strong>Recently Deleted</strong> album in the Photos app. Open Photos → Albums → Recently Deleted, select the photo, and tap <strong>Recover</strong>. After 30 days, the photo is permanently deleted from your device (and iCloud, if enabled).
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          What types of issues does the app detect?
+          <span class="faq-toggle"></span>
+        </summary>
+        <p class="faq-a">
+          Magic Photo Cleaner currently detects four categories:
+          <br /><br />
+          <strong>Duplicates</strong> — Exact copies of the same photo or video saved multiple times.<br />
+          <strong>Similar Shots</strong> — Near-duplicate photos from burst mode, continuous shooting, or multiple attempts at the same scene.<br />
+          <strong>Blurry Photos</strong> — Out-of-focus or motion-blurred images automatically flagged for review.<br />
+          <strong>Low Quality</strong> — Overexposed, underexposed, or otherwise poor-quality images.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Does the app scan videos too?
+          <span class="faq-toggle"></span>
+        </summary>
+        <p class="faq-a">
+          Yes. Magic Photo Cleaner scans both photos and videos in your library. It can find duplicate video clips, similar recordings, and short accidental clips. Video scanning may take slightly longer depending on the size of your video library.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Does the app require an internet connection?
+          <span class="faq-toggle"></span>
+        </summary>
+        <p class="faq-a">
+          Magic Photo Cleaner works fully offline — all scanning and analysis is done on-device. However, there is one exception: if you use <strong>iCloud Photos with "Optimize Storage"</strong> enabled, iOS may only keep lower-resolution versions of your photos on the device to save space. When scanning, the app may attempt to download the full-resolution version from iCloud for more accurate comparison. If you have low connectivity or no internet connection, the app will fall back to scanning the optimized version already on your device — the scan will still work, but may be less precise for very similar shots.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          How do I cancel my subscription?
+          <span class="faq-toggle"></span>
+        </summary>
+        <p class="faq-a">
+          Subscriptions are managed entirely through Apple. To cancel, open the <strong>Settings app → [your name] → Subscriptions</strong>, find Magic Photo Cleaner, and tap <strong>Cancel Subscription</strong>. You'll retain access until the end of the current billing period. If you purchased a lifetime plan, there is nothing to cancel.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Why does the app need Full Photo Library access and not just Limited?
+          <span class="faq-toggle"></span>
+        </summary>
+        <p class="faq-a">
+          The app needs to compare photos across your <em>entire</em> library to accurately find duplicates. If you grant Limited access, the app can only see the specific photos you select — meaning duplicates stored outside that selection won't be found. For the best results, grant Full Access. You can change this at any time in <strong>Settings → Privacy &amp; Security → Photos → Magic Photo Cleaner</strong>.
+        </p>
+      </details>
+
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-card">
+    <span class="icon">✉️</span>
+    <h2>Still need help?</h2>
+    <p>Can't find the answer you're looking for? Send us an email and we'll get back to you as soon as possible.</p>
+    <a href="mailto:ptony90@gmail.com" class="btn-email">Email Support</a>
+    <p class="response-time">Typical response time: 1–2 business days</p>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="https://sp4ck0.github.io/magic-photo-cleaner-app/index.html">Home</a>
+    <a href="https://sp4ck0.github.io/magic-photo-cleaner-app/support.html">Support</a>
+    <a href="https://sp4ck0.github.io/magic-photo-cleaner-app/privacy-policy.html">Privacy Policy</a>
+    <a href="https://sp4ck0.github.io/magic-photo-cleaner-app/terms-of-service.html">Terms of Service</a>
+    <a href="mailto:ptony90@gmail.com">Contact</a>
+  </div>
+  <p class="footer-copy">&copy; 2026 Tony Pham. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
